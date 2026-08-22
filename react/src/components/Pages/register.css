@@ -1,0 +1,182 @@
+/* =========================================
+   1. Transparent Layout (Aurora Shines Through!)
+========================================= */
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px 60px 20px;
+  background-color: transparent !important; /* CRITICAL: Lets aurora through */
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================
+   2. Premium Glassmorphic Card
+========================================= */
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 3rem 3.5rem;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.55); 
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.light-theme .auth-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   3. Header & Back Button
+========================================= */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover { color: var(--text-main); }
+
+.auth-header { text-align: center; margin-bottom: 2.5rem; }
+.auth-header h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.auth-header p { color: var(--text-muted); font-size: 1rem; margin: 0; }
+
+/* =========================================
+   4. Role Selection Cards
+========================================= */
+.role-selection-wrapper { margin-bottom: 2rem; }
+.input-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+
+.role-grid { display: flex; gap: 1rem; }
+
+.role-card {
+  flex: 1;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+body.light-theme .role-card { border-color: rgba(0, 0, 0, 0.1); background: transparent; }
+
+.role-card:hover { border-color: rgba(37, 99, 235, 0.4); background: rgba(37, 99, 235, 0.03); }
+.role-card.active { border-color: #3b82f6; background: rgba(59, 130, 246, 0.08); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15); }
+body.light-theme .role-card.active { border-color: #2563eb; background: rgba(37, 99, 235, 0.05); }
+
+.role-icon { font-size: 1.4rem; color: var(--text-muted); margin-bottom: 0.5rem; transition: color 0.2s; }
+.role-card.active .role-icon { color: #3b82f6; }
+body.light-theme .role-card.active .role-icon { color: #2563eb; }
+
+.role-card h3 { font-size: 0.95rem; margin: 0 0 0.25rem 0; color: var(--text-main); }
+.role-card p { font-size: 0.75rem; color: var(--text-muted); margin: 0; line-height: 1.4; }
+.role-check { position: absolute; top: 1rem; right: 1rem; color: #3b82f6; font-size: 1.2rem; }
+body.light-theme .role-check { color: #2563eb; }
+
+/* =========================================
+   5. Form Inputs
+========================================= */
+.auth-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.input-group { position: relative; display: flex; align-items: center; }
+.input-icon { position: absolute; left: 16px; color: var(--text-muted); font-size: 1.1rem; pointer-events: none; }
+
+.auth-input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.auth-input.no-icon { padding-left: 1rem; }
+
+body.light-theme .auth-input { background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.1); }
+
+.auth-input:focus { border-color: #38bdf8; background: rgba(56, 189, 248, 0.05); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+body.light-theme .auth-input:focus { border-color: #2563eb; background: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+/* =========================================
+   6. Freelancer Dynamic Box
+========================================= */
+.freelancer-setup-box {
+  background: rgba(59, 130, 246, 0.04);
+  border: 1px dashed rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  padding: 1.25rem;
+  animation: fadeIn 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+body.light-theme .freelancer-setup-box { background: rgba(37, 99, 235, 0.02); border-color: rgba(37, 99, 235, 0.2); }
+
+.setup-label { margin: 0; font-size: 0.75rem; color: #3b82f6; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+body.light-theme .setup-label { color: #2563eb; }
+
+.freelancer-grid { display: flex; gap: 1rem; }
+.rate-input-wrapper { position: relative; width: 140px; }
+.currency-symbol { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-weight: 700; font-size: 0.95rem; }
+.rate-input { padding-left: 1.8rem !important; }
+
+/* =========================================
+   7. Submit Button & Footer
+========================================= */
+.btn-auth-primary {
+  margin-top: 0.5rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+  transition: all 0.2s ease;
+}
+
+.btn-auth-primary:hover:not(:disabled) { background-color: #1d4ed8; transform: translateY(-2px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 8px 20px -4px rgba(37, 99, 235, 0.5); }
+.btn-auth-primary:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.btn-auth-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.auth-footer-text { margin-top: 2rem; text-align: center; font-size: 0.95rem; color: var(--text-muted); }
+.auth-footer-text a { color: var(--text-main); font-weight: 700; text-decoration: none; transition: color 0.2s; }
+.auth-footer-text a:hover { color: #3b82f6; text-decoration: underline; }
+body.light-theme .auth-footer-text a:hover { color: #2563eb; }
+
+@media (max-width: 600px) {
+  .auth-card { padding: 2rem 1.5rem; }
+  .freelancer-grid { flex-direction: column; }
+  .rate-input-wrapper { width: 100%; }
+}
