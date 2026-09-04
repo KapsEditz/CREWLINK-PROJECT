@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom"; // <-- Make sure useNavigate is imported
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FiSearch, FiBriefcase, FiUserCheck, FiCheckCircle } from "react-icons/fi";
 
@@ -9,7 +9,7 @@ export default function JobBoard() {
   const [searchQuery, setSearchQuery] = useState("");
   const userId = localStorage.getItem("userId");
   const userRole = localStorage.getItem("userRole");
-  const navigate = useNavigate(); // <-- Initialize navigate
+  const navigate = useNavigate(); 
 
   const fetchJobs = async () => {
     try {
@@ -76,77 +76,49 @@ export default function JobBoard() {
       
       <style>{`
         .hud-card {
-          background: var(--card-bg);
-          border: 1px solid var(--border-color);
-          border-radius: 12px;
-          position: relative;
-          overflow: hidden;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+          background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px;
+          position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.02);
           transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-          display: flex;
-          flex-direction: column;
+          display: flex; flex-direction: column;
         }
-        
         .hud-card::before {
           content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
           background: linear-gradient(90deg, transparent, var(--text-muted), transparent); opacity: 0.15;
         }
-
         .hud-card.interactive:hover {
-          border-color: var(--text-muted);
-          transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+          border-color: var(--text-muted); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.04);
         }
-
-        .data-mono {
-          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-          font-variant-numeric: tabular-nums;
-        }
-
+        .data-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
         .hud-scroll-area::-webkit-scrollbar { width: 4px; }
         .hud-scroll-area::-webkit-scrollbar-track { background: transparent; }
         .hud-scroll-area::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
         .hud-scroll-area::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
         .stagger-card { opacity: 0; animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes slideUpFade {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .search-input-group {
           display: flex; align-items: center; background: var(--bg-color); 
           border: 1px solid var(--border-color); border-radius: 8px; padding: 0.6rem 1rem;
           transition: border-color 0.2s ease; width: 320px;
         }
         .search-input-group:focus-within { border-color: var(--text-main); }
-        .search-input {
-          background: transparent; border: none; color: var(--text-main); 
-          outline: none; margin-left: 0.75rem; width: 100%; font-size: 0.85rem;
-        }
+        .search-input { background: transparent; border: none; color: var(--text-main); outline: none; margin-left: 0.75rem; width: 100%; font-size: 0.85rem; }
         .search-input::placeholder { color: var(--text-muted); }
-
+        
         .btn-apply {
           width: 100%; padding: 0.75rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem;
           cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 0.5rem;
           transition: all 0.2s ease; border: 1px solid var(--border-color); background: transparent; color: var(--text-main);
         }
         .btn-apply:hover { background: var(--text-main); color: var(--bg-color); border-color: var(--text-main); }
-
+        
         .btn-applied {
           width: 100%; padding: 0.75rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem;
           display: flex; justify-content: center; align-items: center; gap: 0.5rem; border: 1px dashed var(--border-color);
           background: var(--bg-color); color: var(--text-muted); cursor: not-allowed;
         }
 
-        .creator-link {
-          cursor: pointer;
-          transition: color 0.2s ease;
-        }
-        .creator-link:hover {
-          color: var(--accent-color) !important;
-          text-decoration: underline;
-        }
+        .creator-link { cursor: pointer; transition: color 0.2s ease; }
+        .creator-link:hover { color: var(--accent-color) !important; text-decoration: underline; }
       `}</style>
 
       {/* HEADER & SEARCH */}
@@ -202,6 +174,7 @@ export default function JobBoard() {
                       style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
                       title="View Creator Profile"
                     >
+                      {/* SAFELY RENDERS BASE64 AVATARS */}
                       {job.owner?.avatar ? (
                         <img src={job.owner.avatar} alt={job.owner.name} style={{ width: "40px", height: "40px", borderRadius: "8px", objectFit: "cover", border: "1px solid var(--border-color)" }} />
                       ) : (

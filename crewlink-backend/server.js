@@ -15,7 +15,9 @@ app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
 }));
-app.use(express.json());
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('✅ Connected to local MongoDB'))
@@ -107,10 +109,37 @@ app.put('/api/users/profile', protect, async (req, res) => {
 
 app.get('/api/users/:id', async (req, res) => {
   try {
-    const user = await User.findById(req.params.id).select('-password');
+    const user = await User.findById(req.params.id)
+      .select('-password')
+      .populate('hireRequests.creator', 'name email avatar title');
+    
     if (!user) return res.status(404).json({ error: 'User not found' });
-    res.json(user);
-  } catch (error) { res.status(500).json({ error: 'Server error' }); }
+
+    // Calculate real-time numeric stats for this user
+    const ownedProjects = await Project.find({ owner: user._id });
+    const crewProjects = await Project.find({ crew: user._id });
+
+    const stats = {
+      totalProjects: user.role === 'creator' ? ownedProjects.length : crewProjects.length,
+      activeProjects: user.role === 'creator' 
+        ? ownedProjects.filter(p => p.progress < 100).length 
+        : crewProjects.filter(p => p.progress < 100).length,
+      completedProjects: user.role === 'creator' 
+        ? ownedProjects.filter(p => p.progress === 100).length 
+        : crewProjects.filter(p => p.progress === 100).length,
+      totalCrewHired: user.role === 'creator' 
+        ? ownedProjects.reduce((acc, p) => acc + (p.crew ? p.crew.length : 0), 0) 
+        : undefined,
+      successRate: crewProjects.length > 0 
+        ? Math.round((crewProjects.filter(p => p.progress === 100).length / crewProjects.length) * 100) 
+        : 100
+    };
+
+    res.json({ ...user.toObject(), stats });
+  } catch (error) { 
+    console.error("User fetch error:", error);
+    res.status(500).json({ error: 'Server error' }); 
+  }
 });
 
 // --- PROJECTS ---
@@ -133,8 +162,8 @@ app.get('/api/projects/:id', protect, async (req, res) => {
     try {
         const project = await Project.findOne({ _id: req.params.id, $or: [{ owner: req.user.id }, { crew: req.user.id }] })
         .populate('owner', 'name avatar')
-        .populate('crew', 'name role title avatar') // <-- Ensure 'avatar' is listed here!
-        .populate('applicants', 'name role title avatar'); // <-- And here!
+        .populate('crew', 'name role title avatar') 
+        .populate('applicants', 'name role title avatar'); 
         
         if (!project) return res.status(404).json({ error: 'Project not found' });
         res.json(project);
@@ -206,10 +235,13 @@ app.delete('/api/projects/:id/tasks/:taskId', protect, async (req, res) => {
 
 app.delete('/api/projects/:id', protect, async (req, res) => {
     try {
-        const project = await Project.findOneAndDelete({ _id: req.params.id, owner: req.user.id });
+        const project = await Project.findById(req.params.id);
         if (!project) return res.status(404).json({ error: 'Project not found' });
-        res.json({ message: 'Project deleted successfully' });
-    } catch (error) { res.status(500).json({ error: 'Failed to delete project' }); }
+        if (project.owner.toString() !== req.user.id) return res.status(403).json({ error: 'Not authorized to delete this project' });
+        
+        await project.deleteOne();
+        res.json({ message: 'Project removed successfully' });
+    } catch (error) { res.status(500).json({ error: 'Server error while deleting project' }); }
 });
 
 // --- TALENT & JOBS ---
@@ -220,13 +252,35 @@ app.get('/api/freelancers', async (req, res) => {
   } catch (error) { res.status(500).json({ error: 'Failed to fetch talent' }); }
 });
 
+app.put('/api/freelancers/:id/request', protect, async (req, res) => {
+    try {
+        const freelancer = await User.findById(req.params.id);
+        if (!freelancer) return res.status(404).json({ error: 'Freelancer not found' });
+
+        const alreadyRequested = freelancer.hireRequests.some(
+            reqObj => reqObj.creator.toString() === req.user.id
+        );
+
+        if (!alreadyRequested) {
+            freelancer.hireRequests.push({ creator: req.user.id });
+            // REMOVED: freelancer.status = "pending"; (Preserves their actual Available/Busy status)
+            await freelancer.save();
+        }
+        
+        res.json({ message: 'Hire request sent successfully' });
+    } catch (error) {
+        console.error("❌ HIRE REQUEST ERROR:", error);
+        res.status(500).json({ error: 'Failed to send hire request' });
+    }
+});
+
 app.get('/api/jobs', protect, async (req, res) => {
     try {
         const jobs = await Project.find({ isPublic: true }).populate('owner', 'name avatar').sort({ createdAt: -1 });
         res.json(jobs);
     } catch (error) { res.status(500).json({ error: 'Failed to fetch jobs' }); }
 });
-
+    
 app.post('/api/projects/:id/apply', protect, async (req, res) => {
     try {
         const project = await Project.findById(req.params.id);
@@ -237,28 +291,6 @@ app.post('/api/projects/:id/apply', protect, async (req, res) => {
         await project.save();
         res.json({ message: 'Application submitted successfully!' });
     } catch (error) { res.status(500).json({ error: 'Failed to submit application' }); }
-});
-
-// DELETE /api/projects/:id
-app.delete('/api/projects/:id', protect, async (req, res) => {
-    try {
-        const project = await Project.findById(req.params.id);
-
-        if (!project) {
-            return res.status(404).json({ error: 'Project not found' });
-        }
-
-        // Verify that the logged-in user is the owner of the project
-        if (project.owner.toString() !== req.user.id) {
-            return res.status(403).json({ error: 'Not authorized to delete this project' });
-        }
-
-        await project.deleteOne();
-        res.json({ message: 'Project removed successfully' });
-    } catch (error) {
-        console.error("Error deleting project:", error);
-        res.status(500).json({ error: 'Server error while deleting project' });
-    }
 });
 
 const PORT = process.env.PORT || 5000;

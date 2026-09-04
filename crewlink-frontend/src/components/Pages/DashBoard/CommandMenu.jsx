@@ -1,17 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiSearch, FiHome, FiFolder, FiUsers, FiBriefcase, FiSettings, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiSearch, FiHome, FiFolder, FiUsers, FiBriefcase, FiSettings, FiX } from "react-icons/fi";
 
-export default function CommandMenu({ isOpen, onClose }) {
+export default function CommandMenu({ isOpen, onClose, userRole = "creator" }) {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
 
-  // Listen for Cmd+K or Ctrl+K shortcut globally
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        // Toggle or open
       }
       if (e.key === "Escape") {
         onClose();
@@ -23,19 +21,29 @@ export default function CommandMenu({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const actions = [
-    { id: "overview", label: "Go to Overview", icon: <FiHome />, path: "/dashboard" },
-    { id: "projects", label: "Manage Projects", icon: <FiFolder />, path: "/dashboard/projects" },
-    { id: "talent", label: "Talent Directory", icon: <FiUsers />, path: "/dashboard/talent" },
-    { id: "jobs", label: "Job Board", icon: <FiBriefcase />, path: "/dashboard/jobs" },
-    { id: "settings", label: "Account Settings", icon: <FiSettings />, path: "/dashboard/settings" },
+  // UPDATED: Strict Role-Based Action Array
+  const allActions = [
+    { id: "overview", label: "Go to Overview", icon: <FiHome />, path: "/dashboard", roles: ["creator", "freelancer"] },
+    
+    // Workspaces (Projects) is now accessible to both roles
+    { id: "projects", label: "Manage Workspaces", icon: <FiFolder />, path: "/dashboard/projects", roles: ["creator", "freelancer"] },
+    
+    // Talent Directory is restricted strictly to Creators
+    { id: "talent", label: "Talent Directory", icon: <FiUsers />, path: "/dashboard/talent", roles: ["creator"] },
+    
+    // Job Board is restricted strictly to Freelancers
+    { id: "jobs", label: "Job Board", icon: <FiBriefcase />, path: "/dashboard/jobs", roles: ["freelancer"] },
+    
+    { id: "settings", label: "Account Settings", icon: <FiSettings />, path: "/dashboard/settings", roles: ["creator", "freelancer"] },
   ];
 
-  const filtered = actions.filter(a => a.label.toLowerCase().includes(query.toLowerCase()));
+  const allowedActions = allActions.filter(action => action.roles.includes(userRole));
+  const filtered = allowedActions.filter(a => a.label.toLowerCase().includes(query.toLowerCase()));
 
   const handleSelect = (path) => {
     navigate(path);
     onClose();
+    setQuery("");
   };
 
   return (

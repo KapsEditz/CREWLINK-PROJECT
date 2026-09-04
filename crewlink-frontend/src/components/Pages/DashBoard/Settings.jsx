@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import toast from "react-hot-toast";
-import { FiSave, FiUser, FiBriefcase, FiDollarSign, FiStar, FiMail, FiImage, FiVideo, FiActivity } from "react-icons/fi";
+import { FiSave, FiUser, FiBriefcase, FiDollarSign, FiStar, FiMail, FiImage, FiActivity, FiUploadCloud } from "react-icons/fi";
 
 export default function Settings() {
     const [name, setName] = useState("");
@@ -9,9 +9,11 @@ export default function Settings() {
     const [rate, setRate] = useState("");
     const [skills, setSkills] = useState("");
     const [avatar, setAvatar] = useState(""); 
-    const [status, setStatus] = useState("Available"); // NEW: Status State
+    const [status, setStatus] = useState("Available"); 
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
+    
+    const fileInputRef = useRef(null);
 
     const userRole = localStorage.getItem("userRole") || "creator";
     const userId = localStorage.getItem("userId");
@@ -36,6 +38,21 @@ export default function Settings() {
                 setIsLoading(false);
             });
     }, [userId]);
+
+    const handleImageUpload = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            if (file.size > 2 * 1024 * 1024) { 
+                toast.error("Image file must be less than 2MB.");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setAvatar(reader.result); // Converts file to base64 string
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
     const handleSave = async (e) => {
         e.preventDefault();
@@ -133,9 +150,15 @@ export default function Settings() {
                     color: var(--text-muted); font-size: 0.75rem; font-weight: 600; 
                     text-transform: uppercase; letter-spacing: 0.05em;
                 }
+                
+                .upload-btn {
+                    padding: 0.5rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);
+                    border-radius: 6px; color: var(--text-main); font-size: 0.85rem; cursor: pointer;
+                    display: inline-flex; alignItems: center; gap: 0.5rem; transition: background 0.2s;
+                }
+                .upload-btn:hover { background: rgba(255,255,255,0.1); }
             `}</style>
 
-            {/* HEADER */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", paddingBottom: "0.5rem", flexShrink: 0 }}>
                 <div>
                     <h1 style={{ fontSize: "1.75rem", fontWeight: "600", color: "var(--text-main)", margin: "0 0 0.5rem 0", letterSpacing: "-0.02em" }}>
@@ -150,19 +173,26 @@ export default function Settings() {
             <div className="hud-scroll-area" style={{ flex: 1, overflowY: "auto", paddingBottom: "2rem", paddingTop: "0.5rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
               <form onSubmit={handleSave} style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
                   
-                  {/* CARD 1: IDENTITY */}
                   <div className="hud-card" style={{ padding: "2rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "2rem", marginBottom: "2rem", paddingBottom: "2rem", borderBottom: "1px solid var(--border-color)" }}>
                           <img src={avatarPreview} alt="Profile" style={{ width: "80px", height: "80px", borderRadius: "12px", objectFit: "cover", border: "1px solid var(--border-color)", padding: "2px" }} />
                           <div style={{ flex: 1 }}>
-                              <label className="hud-label"><FiImage /> Avatar Link</label>
+                              <label className="hud-label"><FiImage /> Profile Picture</label>
+                              
                               <input 
-                                  type="text" 
-                                  className="input-hud"
-                                  value={avatar} 
-                                  onChange={e => setAvatar(e.target.value)} 
-                                  placeholder="Paste an image URL..."
+                                type="file" 
+                                accept="image/*" 
+                                ref={fileInputRef} 
+                                onChange={handleImageUpload} 
+                                style={{ display: "none" }} 
                               />
+                              
+                              <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+                                <button type="button" className="upload-btn" onClick={() => fileInputRef.current.click()}>
+                                  <FiUploadCloud /> Upload New Photo
+                                </button>
+                                {avatar && avatar.length > 200 && <span style={{ fontSize: "0.75rem", color: "var(--success)" }}>Image loaded successfully</span>}
+                              </div>
                           </div>
                       </div>
 
@@ -178,7 +208,6 @@ export default function Settings() {
                       </div>
                   </div>
 
-                  {/* CARD 2: STATUS & ROLE */}
                   <div className="hud-card" style={{ padding: "2rem" }}>
                       <h3 style={{ marginBottom: "1.5rem", display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.95rem", color: "var(--text-main)", textTransform: "uppercase", letterSpacing: "1px" }}>
                           <FiActivity color="var(--accent-color)" /> Operational Status
@@ -200,7 +229,6 @@ export default function Settings() {
                       </div>
                   </div>
 
-                  {/* CARD 3: FREELANCER METRICS */}
                   {userRole === "freelancer" && (
                       <div className="hud-card" style={{ padding: "2rem" }}>
                           <h3 style={{ marginBottom: "1.5rem", display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.95rem", color: "var(--text-main)", textTransform: "uppercase", letterSpacing: "1px" }}>

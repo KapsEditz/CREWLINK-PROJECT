@@ -10,12 +10,15 @@ const userSchema = new mongoose.Schema({
   title: { type: String },
   rate: { type: String },
   skills: [{ type: String }],
-  status: { type: String, default: 'Available' }
+  status: { type: String, default: 'Available' },
+  hireRequests: [{
+    creator: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    createdAt: { type: Date, default: Date.now }
+  }]
 }, {
   timestamps: true
 });
 
-// Hash password before saving securely (Fixed: removed 'next' to prevent async middleware crash)
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
     return;
@@ -24,7 +27,6 @@ userSchema.pre('save', async function () {
   this.password = await bcrypt.hash(this.password, salt);
 });
 
-// Compare password method for login
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };

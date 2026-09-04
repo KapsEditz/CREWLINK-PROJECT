@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
-import { FiArrowLeft, FiGithub } from "react-icons/fi";
-import { FcGoogle } from "react-icons/fc";
+import { FiArrowLeft } from "react-icons/fi"; // Removed Google/GitHub icons
 
 import logoLight from "../../assets/crewlink.png"; 
 import logoDark from "../../assets/crewlink2.png"; 
@@ -36,18 +35,13 @@ export default function Login() {
       toast.dismiss(loadingToast);
 
       if (response.ok) {
-        // Clear previous session remnants to prevent stale UI bleed
         localStorage.clear();
-
-        // Save fresh session state
         localStorage.setItem("token", data.token);
         localStorage.setItem("userName", data.name);
         localStorage.setItem("userRole", data.role); 
         localStorage.setItem("userId", data._id);    
         
         toast.success(`Welcome back, ${data.name}!`);
-        
-        // Full hard navigation reset to force clean mount of role-based states
         window.location.href = "/dashboard";
       } else {
         toast.error(data.error || "Login failed");
@@ -88,8 +82,7 @@ export default function Login() {
 
           <div className="input-group">
             <div className="label-flex">
-              <label>Password</label>
-              <Link to="/forgot-password" className="forgot-link">Forgot?</Link>
+              <label>Password </label>
             </div>
             <input 
               type="password" 
@@ -103,14 +96,9 @@ export default function Login() {
           <button type="submit" className="btn-auth-primary">Sign In</button>
         </form>
 
-        <div className="auth-divider"><span>or continue with</span></div>
+        {/* Removed the entire auth-divider and social-login sections here */}
 
-        <div className="social-login">
-          <button className="btn-social"><FcGoogle size={20} /> Google</button>
-          <button className="btn-social"><FiGithub size={20} /> GitHub</button>
-        </div>
-
-        <p className="auth-footer-text">
+        <p className="auth-footer-text" style={{ marginTop: "2rem" }}>
           Don't have an account? <Link to="/register">Sign up for free</Link>
         </p>
         

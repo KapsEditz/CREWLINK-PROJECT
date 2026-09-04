@@ -8,7 +8,6 @@ import Login from "./components/Pages/Login";
 import Register from "./components/Pages/Register"; 
 
 import DashboardLayout from "./components/Pages/DashBoard/DashboardLayout";
-// 1. IMPORT YOUR OVERVIEW COMPONENT HERE
 import Overview from "./components/Pages/DashBoard/Overview"; 
 import TalentDirectory from "./components/Pages/DashBoard/TalentDirectory";
 import ProtectedRoute from "./components/Pages/ProtectedRoute";
@@ -41,7 +40,7 @@ function App() {
         }
         @keyframes pageFadeIn {
           0% { opacity: 0; transform: translateY(10px); }
-          100% { opacity: 1; transform: translateY(0); } /* Fixed the transform property here too! */
+          100% { opacity: 1; transform: translateY(0); }
         }
       `}</style>
 
@@ -53,27 +52,28 @@ function App() {
       />
 
       <div key={location.pathname} className="page-transition">
-        <Routes location={location}>
+        <Routes location={location}>  
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} /> 
           <Route path="/register" element={<Register />} />
-
-          {/* BASE PROTECTED ROUTES */}
+          
+          {/* BASE PROTECTED ROUTES (Common for Both Roles) */}
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardLayout />}>
               
-              {/* 2. ADD THE INDEX ROUTE HERE! */}
               <Route index element={<Overview />} />
-              
               <Route path="settings" element={<Settings />} />
-              <Route path="talent" element={<TalentDirectory />} />
               <Route path="profile/:id" element={<FreelancerProfile />} />
               <Route path="creator/:id" element={<CreatorProfile />} />
               
+              {/* MOVED: Projects are now common for both */}
+              <Route path="projects" element={<Projects />} />
+              <Route path="project/:id" element={<ProjectDetail />} /> 
+              
               {/* CREATOR ONLY ROUTES */}
               <Route element={<ProtectedRoute allowedRoles={['creator']} />}>
-                <Route path="projects" element={<Projects />} />
-                <Route path="project/:id" element={<ProjectDetail />} /> 
+                {/* MOVED: Talent Directory is now strictly for Creators */}
+                <Route path="talent" element={<TalentDirectory />} />
               </Route>
 
               {/* FREELANCER ONLY ROUTES */}
