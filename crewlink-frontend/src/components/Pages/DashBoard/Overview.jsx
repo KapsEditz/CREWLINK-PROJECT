@@ -38,7 +38,7 @@ export default function Overview() {
       }
 
       // 2. Fetch Projects
-      const res = await fetch("${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/projects", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/projects`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
