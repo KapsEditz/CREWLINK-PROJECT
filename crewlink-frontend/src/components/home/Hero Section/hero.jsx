@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
 import './hero.css';
 
-import mockupDark from '../../../assets/hero-image-dark.png'; 
-import mockupLight from '../../../assets/hero-image-light.png'; 
+import mockupDark from "../../../assets/hero-image-dark.PNG";
+import mockupLight from "../../../assets/hero-image-light.PNG";
 
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
