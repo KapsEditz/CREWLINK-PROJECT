@@ -19,7 +19,7 @@ export default function Overview() {
       
       // 1. Fetch Authoritative User Profile from DB (Fixes blank/mismatched role issue)
       if (userId) {
-        const userRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`);
+        const userRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/register`);
         if (userRes.ok) {
           const userData = await userRes.json();
           if (userData.role) {
@@ -38,7 +38,7 @@ export default function Overview() {
       }
 
       // 2. Fetch Projects
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/register`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {

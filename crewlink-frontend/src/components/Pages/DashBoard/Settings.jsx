@@ -21,7 +21,7 @@ export default function Settings() {
     const avatarPreview = avatar || `https://ui-avatars.com/api/?name=${name || 'U'}&background=6366f1&color=fff&size=150`;
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`)
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/register`)
             .then(res => res.json())
             .then(data => {
                 setName(data.name || "");
@@ -69,7 +69,7 @@ export default function Settings() {
                 payload.skills = skills;
             }
 
-            const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/register`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                 body: JSON.stringify(payload)
