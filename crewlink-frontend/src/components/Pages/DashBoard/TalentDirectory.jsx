@@ -12,7 +12,7 @@ export default function TalentDirectory() {
 
   const fetchTalent = async () => {
     try {
-      const res = await fetch("${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/freelancers");
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`);
       if (res.ok) {
         const data = await res.json();
         setFreelancers(data);
@@ -30,7 +30,7 @@ export default function TalentDirectory() {
     const toastId = toast.loading("Sending hire request...");
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/freelancers/${freelancerId}/request`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}` }
       });

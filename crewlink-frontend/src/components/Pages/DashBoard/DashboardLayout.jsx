@@ -32,7 +32,7 @@ export default function DashboardLayout() {
   // Fetch Fresh Avatar strictly for the logged-in User ID
   useEffect(() => {
     if (userId) {
-      fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/${userId}`)
+      fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`)
         .then(res => res.json())
         .then(data => {
           if (data && data.avatar) {
