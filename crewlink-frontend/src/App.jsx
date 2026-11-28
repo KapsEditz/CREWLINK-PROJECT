@@ -8,7 +8,7 @@ import Login from "./components/Pages/Login";
 import Register from "./components/Pages/Register"; 
 
 import DashboardLayout from "./components/Pages/DashBoard/DashboardLayout";
-import Overview from "./components/Pages/DashBoard/Overview"; 
+import Overview from "./components/Pages/DashBoard/Overview";
 import TalentDirectory from "./components/Pages/DashBoard/TalentDirectory";
 import ProtectedRoute from "./components/Pages/ProtectedRoute";
 import ProjectDetail from "./components/Pages/DashBoard/ProjectDetail";
