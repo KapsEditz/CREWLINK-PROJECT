@@ -7,18 +7,18 @@ import Home from "./components/home/home";
 import Login from "./components/Pages/Login"; 
 import Register from "./components/Pages/Register"; 
 
-import DashboardLayout from "./components/Pages/DashBoard/DashboardLayout";
-import Overview from "./components/Pages/DashBoard/Overview";
-import TalentDirectory from "./components/Pages/DashBoard/TalentDirectory";
+import DashboardLayout from "./components/Pages/Dashboard/DashboardLayout";
+import Overview from "./components/Pages/Dashboard/Overview";
+import TalentDirectory from "./components/Pages/Dashboard/TalentDirectory";
 import ProtectedRoute from "./components/Pages/ProtectedRoute";
-import ProjectDetail from "./components/Pages/DashBoard/ProjectDetail";
-import JobBoard from "./components/Pages/DashBoard/JobBoard";
-import FreelancerProfile from "./components/Pages/DashBoard/FreelancerProfile";
-import Settings from "./components/Pages/DashBoard/Settings";
-import Projects from "./components/Pages/DashBoard/Projects";
-import CreatorProfile from "./components/Pages/DashBoard/CreatorProfile";
+import ProjectDetail from "./components/Pages/Dashboard/ProjectDetail";
+import JobBoard from "./components/Pages/Dashboard/JobBoard";
+import FreelancerProfile from "./components/Pages/Dashboard/FreelancerProfile";
+import Settings from "./components/Pages/Dashboard/Settings";
+import Projects from "./components/Pages/Dashboard/Projects";
+import CreatorProfile from "./components/Pages/Dashboard/CreatorProfile";
 
-import "./global-aurora.css"; 
+import "./global-aurora.css";
 
 function App() {
   const location = useLocation();
